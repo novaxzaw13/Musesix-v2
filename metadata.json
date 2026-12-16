@@ -1,0 +1,10 @@
+{
+  "name": "Musex",
+  "description": "Timeless high-fidelity music streaming with synchronized lyrics, live translation, karaoke studio, lossless local playback, offline travel mode, AI playlist refresh, and live social listening.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

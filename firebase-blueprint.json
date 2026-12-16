@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner-only user taste profile and audio DSP preferences (no email PII stored here).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "favoriteArtists": { "type": "array", "description": "Up to 20 selected artist names." },
+        "favoriteGenres": { "type": "array", "description": "Up to 15 preferred genre names." },
+        "age": { "type": "integer", "description": "Optional user age (0 when unset, or 13 to 120)." },
+        "zodiacSign": { "type": "string", "maxLength": 24, "description": "User zodiac sign id." },
+        "bio": { "type": "string", "maxLength": 280, "description": "Short personal bio shown on profile." },
+        "onboardingDone": { "type": "boolean" },
+        "audioPrefs": { "type": "object", "description": "EQ bands, preset, quality, crossfade, spatial, contrast, translationLang." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "photoURL", "favoriteArtists", "favoriteGenres", "onboardingDone", "audioPrefs", "createdAt", "updatedAt"]
+    },
+    "LikedTrack": {
+      "title": "LikedTrack",
+      "description": "A user's saved liked track metadata.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "artist": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "album": { "type": "string", "maxLength": 140 },
+        "genre": { "type": "string", "maxLength": 48 },
+        "artwork": { "type": "string", "maxLength": 600 },
+        "youtubeId": { "type": "string", "maxLength": 20 },
+        "previewUrl": { "type": "string", "maxLength": 600 },
+        "duration": { "type": "integer" },
+        "source": { "type": "string", "enum": ["youtube", "preview", "cloud"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackId", "title", "artist", "album", "genre", "artwork", "youtubeId", "previewUrl", "duration", "source", "createdAt"]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "A single listening history event for personalized recommendations.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "artist": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "genre": { "type": "string", "maxLength": 48 },
+        "artwork": { "type": "string", "maxLength": 600 },
+        "youtubeId": { "type": "string", "maxLength": 20 },
+        "duration": { "type": "integer" },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackId", "title", "artist", "genre", "artwork", "youtubeId", "duration", "playedAt"]
+    },
+    "SyncedQueue": {
+      "title": "SyncedQueue",
+      "description": "Cross-device playback queue snapshot (max 50 tracks).",
+      "type": "object",
+      "properties": {
+        "tracks": { "type": "array" },
+        "currentIndex": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tracks", "currentIndex", "updatedAt"]
+    },
+    "Presence": {
+      "title": "Presence",
+      "description": "Public-to-signed-in currently playing status without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "photoInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "trackId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "trackTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "trackArtist": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "trackArtwork": { "type": "string", "maxLength": 600 },
+        "youtubeId": { "type": "string", "maxLength": 20 },
+        "isPlaying": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "photoInitials", "trackId", "trackTitle", "trackArtist", "trackArtwork", "youtubeId", "isPlaying", "isPublic", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Immutable live all-user chat message with optional shared track metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "photoInitials": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "isPublic": { "type": "boolean" },
+        "sharedTrackTitle": { "type": "string", "maxLength": 160 },
+        "sharedTrackArtist": { "type": "string", "maxLength": 120 },
+        "sharedTrackId": { "type": "string", "maxLength": 128 },
+        "sharedYoutubeId": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "photoInitials", "text", "isPublic", "sharedTrackTitle", "sharedTrackArtist", "sharedTrackId", "sharedYoutubeId", "createdAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Personal or real-time collaborative playlist header.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "isCollaborative": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "inviteCode": { "type": "string", "maxLength": 16 },
+        "trackCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "name", "description", "isCollaborative", "isPublic", "inviteCode", "trackCount", "createdAt", "updatedAt"]
+    },
+    "PlaylistTrack": {
+      "title": "PlaylistTrack",
+      "description": "Track item inside a playlist subcollection, gated by parent playlist access.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "artist": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "album": { "type": "string", "maxLength": 140 },
+        "genre": { "type": "string", "maxLength": 48 },
+        "artwork": { "type": "string", "maxLength": 600 },
+        "youtubeId": { "type": "string", "maxLength": 20 },
+        "previewUrl": { "type": "string", "maxLength": 600 },
+        "duration": { "type": "integer" },
+        "source": { "type": "string", "enum": ["youtube", "preview", "cloud"] },
+        "addedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "addedByName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackId", "title", "artist", "album", "genre", "artwork", "youtubeId", "previewUrl", "duration", "source", "addedBy", "addedByName", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and audio preferences."
+    },
+    "/users/{userId}/liked/{trackId}": {
+      "schema": { "$ref": "#/entities/LikedTrack" },
+      "description": "Owner-only liked songs subcollection."
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "Owner-only listening history subcollection."
+    },
+    "/users/{userId}/queue/{docId}": {
+      "schema": { "$ref": "#/entities/SyncedQueue" },
+      "description": "Owner-only cross-device queue state document."
+    },
+    "/presence/{userId}": {
+      "schema": { "$ref": "#/entities/Presence" },
+      "description": "Public listening presence for signed-in users (no email PII)."
+    },
+    "/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Live global chat messages for signed-in users."
+    },
+    "/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Personal and collaborative playlists."
+    },
+    "/playlists/{playlistId}/tracks/{itemId}": {
+      "schema": { "$ref": "#/entities/PlaylistTrack" },
+      "description": "Tracks belonging to a playlist, governed by parent Master Gate."
+    }
+  }
+}

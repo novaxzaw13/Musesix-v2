@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#6E71D8" stop-opacity="0.34" />
+      <stop offset="65%" stop-color="#6E71D8" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#07080E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#07080E" />
+  <rect width="512" height="512" rx="112" fill="url(#aura)" />
+  <g stroke="#6E71D8" stroke-width="44" stroke-linecap="round">
+    <line x1="256" y1="104" x2="256" y2="408" />
+    <line x1="104" y1="256" x2="408" y2="256" />
+    <line x1="148.5" y1="148.5" x2="363.5" y2="363.5" />
+    <line x1="363.5" y1="148.5" x2="148.5" y2="363.5" />
+  </g>
+</svg>
