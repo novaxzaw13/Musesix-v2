@@ -656,6 +656,53 @@ test('cassette3dMath rotates 360 degrees continuously and detects software WebGL
   assert.equal(detectSoftwareWebGLRenderer('Apple M3 Pro GPU'), false);
 });
 
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  BRAND_ASSETS,
+  BRAND_ASSET_CROPS,
+  BRAND_NAME,
+  BRAND_TAGLINE,
+  MUSESIX_PALETTE,
+  buildStarburstArmEndpoints,
+  keyBlackBackgroundToAlpha,
+} from './brandTheme';
 
+test('brandTheme points exclusively to existing MuseSIX assets and defines calibrated crops', () => {
+  assert.equal(BRAND_NAME, 'MuseSIX');
+  assert.equal(BRAND_TAGLINE, 'Music Make Me Move');
+  assert.equal(MUSESIX_PALETTE.irisPrimary, '#6E71D8');
+
+  for (const url of Object.values(BRAND_ASSETS)) {
+    assert.ok(url.startsWith('/'), `Expected root-relative asset path, got ${url}`);
+    assert.equal(url.includes('/assets/brand/'), false, `Legacy missing /assets/brand path detected: ${url}`);
+    const diskPath = path.resolve(process.cwd(), 'public', url.slice(1));
+    assert.equal(fs.existsSync(diskPath), true, `Expected public asset file to exist at ${diskPath}`);
+  }
+
+  assert.ok(BRAND_ASSET_CROPS.wordmark.aspectRatio > 3);
+  assert.ok(BRAND_ASSET_CROPS.wordmark.widthPercent > 180);
+  assert.ok(BRAND_ASSET_CROPS.markIcon.scale > 1.3);
+
+  const starburst = buildStarburstArmEndpoints(50, 50, 20, 8);
+  assert.equal(starburst.length, 4);
+  assert.ok(Math.abs(starburst[0].x2 - 70) < 0.001);
+});
+
+test('keyBlackBackgroundToAlpha strips pure black background while preserving crisp iris ink', () => {
+  const rgba = new Uint8ClampedArray([
+    0, 0, 0, 255,       // Pure black matte -> alpha 0
+    110, 113, 216, 255, // MuseSIX #6E71D8 ink -> alpha 255
+    55, 56, 108, 255,   // Anti-aliased edge -> partial alpha
+  ]);
+  keyBlackBackgroundToAlpha(rgba);
+  assert.equal(rgba[3], 0);
+  assert.equal(rgba[7], 255);
+  assert.ok(rgba[11] > 180 && rgba[11] <= 255);
+
+  const lightTinted = new Uint8ClampedArray([110, 113, 216, 255]);
+  keyBlackBackgroundToAlpha(lightTinted, [72, 75, 184]);
+  assert.deepEqual(Array.from(lightTinted), [72, 75, 184, 255]);
+});
 
 

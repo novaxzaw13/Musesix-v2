@@ -909,7 +909,7 @@ app.get('/api/artists/profile', rateLimit(60, 'artist-profile'), async (req, res
 
     const bio =
       wiki.bio ||
-      `${bestDz?.name || rawName} is featured on Muse Six with high-fidelity catalog streaming, synchronized lyrics, and personalized mixes.`;
+      `${bestDz?.name || rawName} is featured on MuseSIX with high-fidelity catalog streaming, synchronized lyrics, and personalized mixes.`;
 
     const payload: ArtistProfilePayload = {
       name: bestDz?.name || rawName,

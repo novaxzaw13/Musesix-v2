@@ -50,8 +50,8 @@ export function VinylTurntable({
             animationPlayState: isPlaying ? 'running' : 'paused',
             animationDuration: '12s',
             background:
-              'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.42) 0%, rgba(148,163,184,0.22) 38%, rgba(56,189,248,0.24) 68%, rgba(15,23,42,0.52) 100%)',
-            boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.55), 0 4px 14px rgba(29,111,255,0.22)',
+              'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.42) 0%, rgba(164,167,250,0.22) 38%, rgba(110,113,216,0.28) 68%, rgba(8,9,18,0.68) 100%)',
+            boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.55), 0 4px 14px rgba(110,113,216,0.3)',
           }}
         >
           {/* Iridescent holographic chrome diffraction */}
@@ -60,7 +60,7 @@ export function VinylTurntable({
             className="absolute inset-0 rounded-full opacity-75 pointer-events-none"
             style={{
               background:
-                'conic-gradient(from 20deg, rgba(255,255,255,0.55) 0deg, rgba(147,197,253,0.4) 45deg, transparent 95deg, rgba(196,181,253,0.45) 160deg, rgba(255,255,255,0.6) 205deg, rgba(103,232,249,0.38) 265deg, transparent 320deg, rgba(255,255,255,0.55) 360deg)',
+                'conic-gradient(from 20deg, rgba(255,255,255,0.55) 0deg, rgba(164,167,250,0.42) 45deg, transparent 95deg, rgba(110,113,216,0.5) 160deg, rgba(255,255,255,0.6) 205deg, rgba(199,201,252,0.42) 265deg, transparent 320deg, rgba(255,255,255,0.55) 360deg)',
             }}
           />
           <Artwork
@@ -122,7 +122,7 @@ export function VinylTurntable({
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at 30% 22%, rgba(253,230,138,0.14), transparent 50%), radial-gradient(circle at 75% 78%, rgba(147,197,253,0.20), transparent 55%), linear-gradient(155deg, rgba(255,255,255,0.06) 0%, rgba(4,7,14,0.72) 100%)',
+            'radial-gradient(circle at 30% 22%, rgba(164,167,250,0.22), transparent 52%), radial-gradient(circle at 75% 78%, rgba(110,113,216,0.26), transparent 55%), linear-gradient(155deg, rgba(255,255,255,0.06) 0%, rgba(4,4,8,0.78) 100%)',
         }}
       />
 
@@ -132,7 +132,7 @@ export function VinylTurntable({
         aria-label="3D player style"
         className={`absolute top-3 right-3 z-20 ${
           hideToggleOnMobile ? 'hidden lg:inline-flex' : 'inline-flex'
-        } items-center gap-1 p-1 rounded-xl bg-[#090F1D]/80 border border-white/20 shadow-lg`}
+        } items-center gap-1 p-1 rounded-xl bg-[#07080F]/85 border border-[#6E71D8]/30 shadow-lg`}
       >
         <button
           type="button"
@@ -200,7 +200,7 @@ export function VinylTurntable({
               className="absolute inset-4 rounded-full blur-2xl opacity-65 pointer-events-none"
               style={{
                 background:
-                  'conic-gradient(from 0deg, rgba(96,165,250,0.45), rgba(244,114,182,0.32), rgba(167,139,250,0.45), rgba(103,232,249,0.42), rgba(96,165,250,0.45))',
+                  'conic-gradient(from 0deg, rgba(110,113,216,0.52), rgba(199,201,252,0.34), rgba(130,133,230,0.48), rgba(255,255,255,0.35), rgba(110,113,216,0.52))',
               }}
             />
 
@@ -212,7 +212,7 @@ export function VinylTurntable({
                 animationDuration: '10s',
                 transform: 'translateZ(18px)',
                 background:
-                  'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.32) 0%, rgba(148,163,184,0.14) 38%, rgba(56,189,248,0.18) 68%, rgba(15,23,42,0.42) 100%)',
+                  'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.32) 0%, rgba(164,167,250,0.16) 38%, rgba(110,113,216,0.24) 68%, rgba(7,8,15,0.54) 100%)',
                 boxShadow:
                   '0 18px 42px rgba(0,0,0,0.48), inset 0 1px 3px rgba(255,255,255,0.65)',
               }}
@@ -223,7 +223,7 @@ export function VinylTurntable({
                 className="absolute inset-0 rounded-full opacity-80 pointer-events-none"
                 style={{
                   background:
-                    'conic-gradient(from 15deg, rgba(255,255,255,0.5) 0deg, rgba(147,197,253,0.42) 48deg, transparent 96deg, rgba(244,114,182,0.28) 142deg, rgba(255,255,255,0.55) 186deg, rgba(167,139,250,0.4) 238deg, rgba(103,232,249,0.38) 288deg, transparent 330deg, rgba(255,255,255,0.5) 360deg)',
+                    'conic-gradient(from 15deg, rgba(255,255,255,0.5) 0deg, rgba(164,167,250,0.45) 48deg, transparent 96deg, rgba(110,113,216,0.35) 142deg, rgba(255,255,255,0.55) 186deg, rgba(199,201,252,0.42) 238deg, rgba(130,133,230,0.38) 288deg, transparent 330deg, rgba(255,255,255,0.5) 360deg)',
                 }}
               />
 
@@ -234,7 +234,7 @@ export function VinylTurntable({
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-[18%] rounded-full border border-sky-200/25 pointer-events-none"
+                className="absolute inset-[18%] rounded-full border border-[#A4A7FA]/30 pointer-events-none"
               />
 
               {/* Suspended Album Artwork Core */}

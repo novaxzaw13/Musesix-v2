@@ -25,7 +25,7 @@ export function DesktopAppModal({ isOpen, onClose, onNotify }: DesktopAppModalPr
       const res = await Notification.requestPermission();
       setNotifPerm(res);
       if (res === 'granted') {
-        new Notification('Muse Six', {
+        new Notification('MuseSIX', {
           body: 'Background playback & lock-screen track notifications are enabled.',
           icon: '/pwa-192x192.png',
         });
@@ -42,7 +42,7 @@ export function DesktopAppModal({ isOpen, onClose, onNotify }: DesktopAppModalPr
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Install Muse Six Desktop & Mobile App"
+      aria-label="Install MuseSIX Desktop & Mobile App"
       className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -52,7 +52,7 @@ export function DesktopAppModal({ isOpen, onClose, onNotify }: DesktopAppModalPr
         <div className="p-5 border-b border-[var(--border-hairline)] flex items-start justify-between gap-4">
           <div>
             <h2 className="font-display text-lg font-semibold text-[var(--text-primary)]">
-              Muse Six for PC &amp; Mobile
+              MuseSIX for PC &amp; Mobile
             </h2>
             <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Standalone desktop window, background playback, lock-screen notifications &amp; Windows .exe builder kit
@@ -81,10 +81,10 @@ export function DesktopAppModal({ isOpen, onClose, onNotify }: DesktopAppModalPr
                 </p>
                 <p className="text-xs text-[var(--text-secondary)] mt-0.5 leading-relaxed">
                   {isInstalled
-                    ? 'Muse Six is currently running in standalone app mode.'
+                    ? 'MuseSIX is currently running in standalone app mode.'
                     : isIOS
                       ? 'In Safari, tap Share then "Add to Home Screen" for full-screen background playback.'
-                      : 'Install Muse Six directly to your Windows Start Menu, Taskbar, or Mobile Home Screen with offline caching.'}
+                      : 'Install MuseSIX directly to your Windows Start Menu, Taskbar, or Mobile Home Screen with offline caching.'}
                 </p>
               </div>
             </div>
@@ -94,7 +94,7 @@ export function DesktopAppModal({ isOpen, onClose, onNotify }: DesktopAppModalPr
                 type="button"
                 onClick={async () => {
                   const ok = await install();
-                  if (ok) onNotify('Muse Six installed as an app!');
+                  if (ok) onNotify('MuseSIX installed as an app!');
                 }}
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover)] text-[var(--cta-fg)] transition-colors"
               >
@@ -104,7 +104,7 @@ export function DesktopAppModal({ isOpen, onClose, onNotify }: DesktopAppModalPr
             )}
             {!isInstalled && !isInstallable && !isIOS && (
               <p className="text-[11px] text-[var(--text-muted)]">
-                Tip: In Chrome or Edge on PC/Android, click the browser address bar install icon or menu → &ldquo;Install Muse Six&rdquo;.
+                Tip: In Chrome or Edge on PC/Android, click the browser address bar install icon or menu → &ldquo;Install MuseSIX&rdquo;.
               </p>
             )}
           </div>

@@ -31,16 +31,16 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#06090F] text-slate-100 flex items-center justify-center p-6">
+        <div className="min-h-screen bg-[#040408] text-[#f5f6ff] flex items-center justify-center p-6">
           <div className="max-w-md w-full glass-panel border rounded-2xl p-6 text-center space-y-4">
             <h1 className="font-display text-xl font-semibold text-white">Playback view interrupted</h1>
-            <p className="text-sm text-slate-400 leading-relaxed">{this.state.message}</p>
+            <p className="text-sm text-[#b0b3cc] leading-relaxed">{this.state.message}</p>
             <button
               type="button"
               onClick={() => this.setState({ hasError: false, message: '' })}
-              className="px-4 py-2 text-sm font-medium rounded-lg bg-[#1D6FFF] hover:bg-[#3B82FF] text-white transition-colors"
+              className="px-4 py-2 text-sm font-medium rounded-lg bg-[#5558C4] hover:bg-[#6E71D8] text-white transition-colors"
             >
-              Return to Muse Six
+              Return to MuseSIX
             </button>
           </div>
         </div>

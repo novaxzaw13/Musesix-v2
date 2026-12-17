@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, Heart, Share2, X } from 'lucide-react';
 import { safeUrl } from '../utils/audioMath';
+import { BRAND_NAME, buildStarburstArmEndpoints } from '../utils/brandTheme';
 
 export interface ShareTarget {
   kind: 'track' | 'playlist' | 'sweetheart';
@@ -50,9 +51,9 @@ export function ShareStoryModal({ target, onClose }: ShareStoryModalProps) {
         bg.addColorStop(0.45, '#190611');
         bg.addColorStop(1, '#08030A');
       } else {
-        bg.addColorStop(0, '#091B42');
-        bg.addColorStop(0.45, '#070E1C');
-        bg.addColorStop(1, '#04060B');
+        bg.addColorStop(0, '#0E0F24');
+        bg.addColorStop(0.45, '#070812');
+        bg.addColorStop(1, '#040408');
       }
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
@@ -63,17 +64,17 @@ export function ShareStoryModal({ target, onClose }: ShareStoryModalProps) {
         glow.addColorStop(0, 'rgba(244, 63, 94, 0.44)');
         glow.addColorStop(1, 'rgba(244, 63, 94, 0)');
       } else {
-        glow.addColorStop(0, 'rgba(29, 111, 255, 0.38)');
-        glow.addColorStop(1, 'rgba(29, 111, 255, 0)');
+        glow.addColorStop(0, 'rgba(110, 113, 216, 0.42)');
+        glow.addColorStop(1, 'rgba(110, 113, 216, 0)');
       }
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
 
       // Glass card frame
       drawRoundedRect(ctx, 52, 128, 436, 610, 32);
-      ctx.fillStyle = isSweetheart ? 'rgba(28, 10, 20, 0.84)' : 'rgba(12, 20, 35, 0.78)';
+      ctx.fillStyle = isSweetheart ? 'rgba(28, 10, 20, 0.84)' : 'rgba(12, 13, 24, 0.82)';
       ctx.fill();
-      ctx.strokeStyle = isSweetheart ? 'rgba(251, 113, 133, 0.4)' : 'rgba(255, 255, 255, 0.14)';
+      ctx.strokeStyle = isSweetheart ? 'rgba(251, 113, 133, 0.4)' : 'rgba(164, 167, 250, 0.24)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
@@ -95,12 +96,12 @@ export function ShareStoryModal({ target, onClose }: ShareStoryModalProps) {
           ag.addColorStop(0, '#4C0519');
           ag.addColorStop(1, '#F43F5E');
         } else {
-          ag.addColorStop(0, '#0B1D40');
-          ag.addColorStop(1, '#1D6FFF');
+          ag.addColorStop(0, '#090A14');
+          ag.addColorStop(1, '#6E71D8');
         }
         ctx.fillStyle = ag;
         ctx.fillRect(artX, artY, artSize, artSize);
-        ctx.strokeStyle = isSweetheart ? 'rgba(254, 205, 211, 0.5)' : 'rgba(191, 219, 254, 0.45)';
+        ctx.strokeStyle = isSweetheart ? 'rgba(254, 205, 211, 0.5)' : 'rgba(199, 201, 252, 0.45)';
         ctx.lineWidth = 3;
         [60, 110, 160].forEach((r) => {
           ctx.beginPath();
@@ -126,13 +127,13 @@ export function ShareStoryModal({ target, onClose }: ShareStoryModalProps) {
       }
 
       // Kicker
-      ctx.fillStyle = isSweetheart ? '#FDA4AF' : '#93C5FD';
-      ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = isSweetheart ? '#FDA4AF' : '#A4A7FA';
+      ctx.font = '600 17px "Manrope", sans-serif';
       const kickerText = isSweetheart
         ? `SWEETHEART MODE · WITH ${(target.partnerName || 'PARTNER').toUpperCase()}`
         : target.kind === 'playlist'
-          ? 'Playlist on Muse Six'
-          : 'Listening on Muse Six';
+          ? `Playlist on ${BRAND_NAME}`
+          : `Listening on ${BRAND_NAME}`;
       ctx.fillText(kickerText.slice(0, 36), 82, 584);
 
       // Title
@@ -143,45 +144,40 @@ export function ShareStoryModal({ target, onClose }: ShareStoryModalProps) {
 
       // Subtitle
       ctx.fillStyle = isSweetheart ? '#FECDD3' : '#CBD5E1';
-      ctx.font = '400 21px "Plus Jakarta Sans", sans-serif';
+      ctx.font = '400 21px "Manrope", sans-serif';
       const subText = target.subtitle.length > 34 ? `${target.subtitle.slice(0, 33)}…` : target.subtitle;
       ctx.fillText(subText, 82, 666);
 
       // Meta line
-      ctx.fillStyle = isSweetheart ? '#FB7185' : '#64748B';
+      ctx.fillStyle = isSweetheart ? '#FB7185' : '#8488A6';
       ctx.font = '400 15px "JetBrains Mono", monospace';
       ctx.fillText(target.meta.slice(0, 40), 82, 704);
 
-      // Minimal Muse Six mark footer (matching SVG emblem)
+      // MuseSIX 8-point starburst mark footer
       ctx.save();
-      const markSize = 54;
-      const scale = markSize / 32;
-      ctx.translate(W / 2 - markSize / 2, 790);
-      ctx.scale(scale, scale);
-
-      ctx.beginPath();
-      ctx.arc(16, 16, 14, 0, Math.PI * 2);
-      ctx.fillStyle = isSweetheart ? '#E11D48' : '#1D6FFF';
+      const markCenterY = 816;
+      drawRoundedRect(ctx, W / 2 - 27, markCenterY - 27, 54, 54, 15);
+      ctx.fillStyle = isSweetheart ? '#E11D48' : '#090A14';
       ctx.fill();
-      ctx.clip();
-
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(16, 17.8, 6.2, 0, Math.PI * 2);
+      ctx.strokeStyle = isSweetheart ? 'rgba(253, 164, 175, 0.5)' : 'rgba(110, 113, 216, 0.55)';
+      ctx.lineWidth = 2;
       ctx.stroke();
 
-      ctx.beginPath();
-      ctx.moveTo(10.742, 14.515);
-      ctx.lineTo(19.751, 0.098);
+      ctx.strokeStyle = isSweetheart ? '#FFFFFF' : '#6E71D8';
+      ctx.lineWidth = 4.2;
       ctx.lineCap = 'round';
-      ctx.stroke();
+      for (const seg of buildStarburstArmEndpoints(W / 2, markCenterY, 15, 8)) {
+        ctx.beginPath();
+        ctx.moveTo(seg.x1, seg.y1);
+        ctx.lineTo(seg.x2, seg.y2);
+        ctx.stroke();
+      }
       ctx.restore();
 
-      ctx.fillStyle = '#E2E8F0';
+      ctx.fillStyle = '#E8EAF6';
       ctx.font = '600 22px "Outfit", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(isSweetheart ? 'MUSE SIX · SWEETHEART' : 'MUSE SIX', W / 2, 884);
+      ctx.fillText(isSweetheart ? 'MuseSIX · SWEETHEART' : BRAND_NAME, W / 2, 884);
       ctx.textAlign = 'start';
     };
 
@@ -234,7 +230,7 @@ export function ShareStoryModal({ target, onClose }: ShareStoryModalProps) {
     try {
       await navigator.share({
         title: `${target!.title} — ${target!.subtitle}`,
-        text: target!.statusCaption || `Listen on Muse Six: ${target!.title} by ${target!.subtitle}`,
+        text: target!.statusCaption || `Listen on ${BRAND_NAME}: ${target!.title} by ${target!.subtitle}`,
         url: target!.shareUrl,
       });
     } catch {

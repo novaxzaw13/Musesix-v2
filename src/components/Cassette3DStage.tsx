@@ -51,6 +51,8 @@ function fitTextWithEllipsis(
   return `${clipped.trimEnd()}…`;
 }
 
+import { buildStarburstArmEndpoints } from '../utils/brandTheme';
+
 function createCassetteFoilTexture(track: Track, side: 'A' | 'B'): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 640;
@@ -58,72 +60,84 @@ function createCassetteFoilTexture(track: Track, side: 'A' | 'B'): THREE.CanvasT
   const ctx = canvas.getContext('2d');
 
   if (ctx) {
-    const p = track.artworkPalette || ['#1D6FFF', '#818CF8', '#E2E8F0'];
-    const c1 = p[0] || '#1D6FFF';
-    const c2 = p[1] || '#818CF8';
+    const p = track.artworkPalette || ['#090A14', '#6E71D8', '#C7C9FC'];
+    const c1 = p[1] || '#6E71D8';
+    const c2 = p[2] || '#A4A7FA';
 
-    // Brushed metallic pearl-obsidian foil background
+    // Brushed obsidian-iris metallic foil background
     const bg = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    bg.addColorStop(0, '#0E1627');
-    bg.addColorStop(0.5, '#1B2740');
-    bg.addColorStop(1, '#0A101C');
+    bg.addColorStop(0, '#070810');
+    bg.addColorStop(0.5, '#121324');
+    bg.addColorStop(1, '#05060C');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // Subtle luminous luxury foil sweep matching track palette
     const sweep = ctx.createLinearGradient(0, 0, canvas.width, 0);
-    sweep.addColorStop(0, `${c1}40`);
-    sweep.addColorStop(0.5, 'rgba(248, 250, 252, 0.22)');
-    sweep.addColorStop(1, `${c2}40`);
+    sweep.addColorStop(0, `${c1}42`);
+    sweep.addColorStop(0.5, 'rgba(199, 201, 252, 0.2)');
+    sweep.addColorStop(1, `${c2}38`);
     ctx.fillStyle = sweep;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Champagne-gold & platinum accent ribbon band across very top edge
+    // Iris-periwinkle & platinum accent ribbon band across very top edge
     const band = ctx.createLinearGradient(0, 0, canvas.width, 0);
-    band.addColorStop(0, '#CBD5E1');
-    band.addColorStop(0.35, '#FFFBEB');
-    band.addColorStop(0.68, '#E5C787');
-    band.addColorStop(1, '#93C5FD');
+    band.addColorStop(0, '#6E71D8');
+    band.addColorStop(0.42, '#A4A7FA');
+    band.addColorStop(0.75, '#EEF0FF');
+    band.addColorStop(1, '#6E71D8');
     ctx.fillStyle = band;
     ctx.fillRect(0, 0, canvas.width, 12);
 
     // Inner hairline luxury border around outer label perimeter
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+    ctx.strokeStyle = 'rgba(164, 167, 250, 0.38)';
     ctx.lineWidth = 2;
     drawRoundedRectPath(ctx, 12, 20, canvas.width - 24, canvas.height - 30, 12);
     ctx.stroke();
 
-    // TOP UNOBSTRUCTED BAND (y = 0..124px, completely clear of central window hole at y = 132..271px)
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.font = '700 21px "Bodoni Moda", Georgia, serif';
-    ctx.fillText('MUSE', 32, 46);
-    ctx.font = '400 21px "Bodoni Moda", Georgia, serif';
-    ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
-    ctx.fillText('SIX', 102, 46);
+    // TOP UNOBSTRUCTED BAND: 8-point starburst + MuseSIX emblem + side indicator
+    ctx.save();
+    ctx.strokeStyle = '#6E71D8';
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = 'round';
+    for (const seg of buildStarburstArmEndpoints(40, 38, 9.5, 8)) {
+      ctx.beginPath();
+      ctx.moveTo(seg.x1, seg.y1);
+      ctx.lineTo(seg.x2, seg.y2);
+      ctx.stroke();
+    }
+    ctx.restore();
 
-    ctx.fillStyle = '#E5C787';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 20px "Outfit", sans-serif';
+    ctx.fillText('Muse', 56, 45);
+    ctx.font = '300 20px "Outfit", sans-serif';
+    ctx.fillStyle = '#A4A7FA';
+    ctx.fillText('SIX', 110, 45);
+
+    ctx.fillStyle = '#C7C9FC';
     ctx.font = '600 13px "JetBrains Mono", monospace';
     ctx.textAlign = 'right';
     ctx.fillText(side === 'A' ? 'SIDE A · HI-RES AUDIO' : 'SIDE B · STUDIO MASTER', canvas.width - 32, 45);
     ctx.textAlign = 'left';
 
-    // Horizontal platinum divider above track title
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+    // Horizontal iris divider above track title
+    ctx.fillStyle = 'rgba(164, 167, 250, 0.24)';
     ctx.fillRect(32, 56, canvas.width - 64, 1.5);
 
-    // Track Title & Artist strictly inside upper band (baseline 86px & 112px -> zero cutout clipping)
+    // Track Title & Artist strictly inside upper band (baseline 86px & 111px -> zero cutout clipping)
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
-    const fittedTitle = fitTextWithEllipsis(ctx, track.title || 'Muse Six Track', canvas.width - 68);
+    ctx.font = '700 26px "Manrope", sans-serif';
+    const fittedTitle = fitTextWithEllipsis(ctx, track.title || 'MuseSIX Track', canvas.width - 68);
     ctx.fillText(fittedTitle, 32, 86);
 
-    ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
-    ctx.font = '500 16px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = 'rgba(224, 226, 252, 0.88)';
+    ctx.font = '500 16px "Manrope", sans-serif';
     const fittedArtist = fitTextWithEllipsis(ctx, track.artist || 'Studio Artist', canvas.width - 68);
     ctx.fillText(fittedArtist, 32, 111);
 
-    // BOTTOM UNOBSTRUCTED BAND (y = 278..312px, completely below window hole at y = 271px)
-    ctx.fillStyle = 'rgba(203, 213, 225, 0.9)';
+    // BOTTOM UNOBSTRUCTED BAND
+    ctx.fillStyle = 'rgba(199, 201, 252, 0.9)';
     ctx.font = '500 13px "JetBrains Mono", monospace';
     const metaRight = `${track.bpm ? `${track.bpm} BPM · ` : ''}${track.bitrateLabel || '24-BIT / 96KHZ'}`;
     ctx.fillText(side === 'A' ? 'TYPE IV CHROME EDITION' : 'MUSIC MAKE ME MOVE', 32, 297);
@@ -366,11 +380,11 @@ export function Cassette3DStage({
     keyLight.position.set(4.2, 5.2, 5.4);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0x93c5fd, 1.3);
+    const fillLight = new THREE.DirectionalLight(0xa4a7fa, 1.45);
     fillLight.position.set(-4.5, -2.0, 3.6);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xe0e7ff, 1.85);
+    const rimLight = new THREE.DirectionalLight(0xc7c9fc, 1.9);
     rimLight.position.set(0, 3.2, -5.2);
     scene.add(rimLight);
 
@@ -380,9 +394,9 @@ export function Cassette3DStage({
 
     // Materials across distinct roughness tiers for authentic volumetric depth
     const shellMat = new THREE.MeshPhysicalMaterial({
-      color: 0x162033,
+      color: 0x0e0f1c,
       roughness: 0.34,
-      metalness: 0.38,
+      metalness: 0.4,
       clearcoat: 0.88,
       clearcoatRoughness: 0.14,
       bumpMap: bumpTex,
@@ -390,7 +404,7 @@ export function Cassette3DStage({
       envMapIntensity: 1.25,
     });
     const trimChromeMat = new THREE.MeshStandardMaterial({
-      color: 0xe2e8f0,
+      color: 0xe8eaf6,
       roughness: 0.16,
       metalness: 0.92,
       bumpMap: bumpTex,
@@ -398,12 +412,12 @@ export function Cassette3DStage({
       envMapIntensity: 1.5,
     });
     const bridgeBodyMat = new THREE.MeshStandardMaterial({
-      color: 0x0e1524,
+      color: 0x080912,
       roughness: 0.45,
       metalness: 0.25,
     });
     const glassWindowMat = new THREE.MeshPhysicalMaterial({
-      color: 0xdbeafe,
+      color: 0xd9dbff,
       roughness: 0.08,
       metalness: 0.08,
       clearcoat: 1.0,
@@ -419,7 +433,7 @@ export function Cassette3DStage({
       metalness: 0.2,
     });
     const darkHubMat = new THREE.MeshStandardMaterial({
-      color: 0x090d16,
+      color: 0x070810,
       roughness: 0.68,
       metalness: 0.15,
     });

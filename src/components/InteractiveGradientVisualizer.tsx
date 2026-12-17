@@ -12,6 +12,7 @@ import {
   stepTiltSpring,
   type TiltVector,
 } from '../utils/visualizerMotion';
+import { MuseSixMark } from './AnimatedIcons';
 import { Artwork } from './Artwork';
 
 interface InteractiveGradientVisualizerProps {
@@ -533,17 +534,12 @@ export function InteractiveGradientVisualizer({
 
             {/* Subtle frosted starburst emblem seal */}
             <div
-              className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#090B14]/80 backdrop-blur-xl border border-white/25 p-1.5 shadow-lg flex items-center justify-center"
+              className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#07080F]/90 backdrop-blur-xl border border-[#6E71D8]/45 p-1 shadow-lg flex items-center justify-center"
               style={{
-                boxShadow: '0 6px 18px rgba(0,0,0,0.55), inset 0 1px 1px rgba(255,255,255,0.4)',
+                boxShadow: '0 6px 18px rgba(110,113,216,0.34), inset 0 1px 1px rgba(255,255,255,0.35)',
               }}
             >
-              <img
-                src="/assets/brand/muse-mark.png"
-                alt=""
-                draggable={false}
-                className={`w-full h-full object-contain ${isPlaying ? 'muse-mark-pulse' : ''}`}
-              />
+              <MuseSixMark className="w-full h-full" animated={isPlaying} bare />
             </div>
           </div>
         </div>

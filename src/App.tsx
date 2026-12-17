@@ -491,7 +491,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#050507' : '#FAFAFA');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#040408' : '#F7F7FC');
     try {
       localStorage.setItem(STORAGE_KEYS.theme, theme);
     } catch {
@@ -661,7 +661,7 @@ export default function App() {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: currentTrack.title,
         artist: currentTrack.artist,
-        album: currentTrack.album || 'Muse Six',
+        album: currentTrack.album || 'MuseSIX',
         artwork: buildMediaArtworkList(currentTrack.artwork, origin),
       });
       navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
@@ -1389,7 +1389,7 @@ export default function App() {
         format: meta.format,
         bitrateLabel: meta.bitrateLabel,
         artworkMotif: 'rings',
-        artworkPalette: ['#07142B', '#1D6FFF', '#93C5FD'],
+        artworkPalette: ['#090A14', '#6E71D8', '#A4A7FA'],
       };
       const record = await saveOfflineTrack(track, file);
       setOfflineRecords((prev) => [record, ...prev]);
@@ -1422,7 +1422,7 @@ export default function App() {
   function handleExportBackup() {
     const payload = {
       exportedAt: new Date().toISOString(),
-      app: 'Muse Six',
+      app: 'MuseSIX',
       playlists: allPlaylists.filter((p) => !p.isEditorial),
       likedTracks,
       favoriteArtists: profile.favoriteArtists,
@@ -1619,7 +1619,7 @@ export default function App() {
       isPublic: isCollaborative,
       inviteCode: isCollaborative ? generateInviteCode() : undefined,
       coverMotif: isCollaborative ? 'rings' : 'prism',
-      coverPalette: ['#09152B', '#1D6FFF', '#93C5FD'],
+      coverPalette: ['#090A14', '#6E71D8', '#C7C9FC'],
       tracks: [],
       isSynced: !profile.isGuest,
       updatedAt: Date.now(),

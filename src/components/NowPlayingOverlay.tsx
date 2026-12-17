@@ -522,7 +522,7 @@ export function NowPlayingOverlay({
                             {translated && translated !== line.text && (
                               <span
                                 className={`block mt-0.5 text-xs ${
-                                  isActive ? 'text-[#93C5FD]' : 'text-slate-300/60'
+                                  isActive ? 'text-[#A4A7FA]' : 'text-slate-300/60'
                                 }`}
                               >
                                 {translated}
@@ -680,21 +680,21 @@ export function NowPlayingOverlay({
               {tab === 'lyrics' && showLyricsOverlay && (
                 <div className="lg:hidden mt-3 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Languages className="w-3.5 h-3.5 text-[#60A5FA]" />
+                    <Languages className="w-3.5 h-3.5 text-[#A4A7FA]" />
                     <select
                       aria-label="Mobile live translation language"
                       value={prefs.translationLang}
                       onChange={(e) => onChangeTranslationLang(e.target.value)}
-                      className="text-xs bg-white/[0.06] border border-white/10 rounded-lg px-2 py-1 text-white focus:border-[#60A5FA] focus:outline-none"
+                      className="text-xs bg-white/[0.06] border border-white/10 rounded-lg px-2 py-1 text-white focus:border-[#6E71D8] focus:outline-none"
                     >
                       {TRANSLATION_LANGUAGES.map((lang) => (
-                        <option key={lang} value={lang} className="bg-[#0B1220] text-white">
+                        <option key={lang} value={lang} className="bg-[#090A14] text-white">
                           {lang === 'Off' ? 'Translate: Off' : lang}
                         </option>
                       ))}
                     </select>
                   </div>
-                  {translating && <span className="text-[11px] text-[#60A5FA]">Translating...</span>}
+                  {translating && <span className="text-[11px] text-[#A4A7FA]">Translating...</span>}
                 </div>
               )}
             </div>
@@ -711,7 +711,7 @@ export function NowPlayingOverlay({
             {/* Translation & Karaoke toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.06] shrink-0">
               <div className="flex items-center gap-2">
-                <Languages className="w-4 h-4 text-[#60A5FA]" />
+                <Languages className="w-4 h-4 text-[#A4A7FA]" />
                 <label htmlFor="lyric-translate-select" className="text-xs text-slate-400">
                   Live translation
                 </label>
@@ -719,15 +719,15 @@ export function NowPlayingOverlay({
                   id="lyric-translate-select"
                   value={prefs.translationLang}
                   onChange={(e) => onChangeTranslationLang(e.target.value)}
-                  className="text-xs bg-white/[0.06] border border-white/10 rounded-lg px-2.5 py-1.5 text-white focus:border-[#60A5FA] focus:outline-none"
+                  className="text-xs bg-white/[0.06] border border-white/10 rounded-lg px-2.5 py-1.5 text-white focus:border-[#6E71D8] focus:outline-none"
                 >
                   {TRANSLATION_LANGUAGES.map((lang) => (
-                    <option key={lang} value={lang} className="bg-[#0B1220] text-white">
+                    <option key={lang} value={lang} className="bg-[#090A14] text-white">
                       {lang}
                     </option>
                   ))}
                 </select>
-                {translating && <span className="text-xs text-[#60A5FA]">Translating...</span>}
+                {translating && <span className="text-xs text-[#A4A7FA]">Translating...</span>}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -753,7 +753,7 @@ export function NowPlayingOverlay({
                       title="Reset lyric sync"
                       className={`px-2 py-1 text-[11px] font-mono tabular-nums whitespace-nowrap transition-colors ${
                         Math.abs(lyricDelaySec) >= 0.05
-                          ? 'text-[#60A5FA]'
+                          ? 'text-[#A4A7FA]'
                           : 'text-slate-300 hover:text-white'
                       }`}
                     >
@@ -884,7 +884,7 @@ export function NowPlayingOverlay({
                         {translated && translated !== line.text && (
                           <span
                             className={`block mt-1 text-sm sm:text-base ${
-                              isActive ? 'text-[#93C5FD]' : 'text-slate-500'
+                              isActive ? 'text-[#A4A7FA]' : 'text-slate-500'
                             }`}
                           >
                             {translated}
@@ -926,7 +926,7 @@ export function NowPlayingOverlay({
                         <p
                           className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight bg-clip-text text-transparent"
                           style={{
-                            backgroundImage: `linear-gradient(90deg, #FFFFFF 0%, #60A5FA ${Math.round(
+                            backgroundImage: `linear-gradient(90deg, #FFFFFF 0%, #6E71D8 ${Math.round(
                               lineProgress * 100,
                             )}%, rgba(226,232,240,0.72) ${Math.round(
                               lineProgress * 100 + 2,
@@ -936,7 +936,7 @@ export function NowPlayingOverlay({
                           {activeLine ? activeLine.text : lyrics[0].text}
                         </p>
                         {activeTranslation && activeTranslation !== activeLine?.text && (
-                          <p className="text-sm sm:text-lg text-[#93C5FD]/90">{activeTranslation}</p>
+                          <p className="text-sm sm:text-lg text-[#A4A7FA]/90">{activeTranslation}</p>
                         )}
                       </div>
 
@@ -956,7 +956,7 @@ export function NowPlayingOverlay({
                       </div>
                       <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
                         <div
-                          className="h-full bg-[#3B82FF] rounded-full transition-transform duration-75 origin-left"
+                          className="h-full bg-[#6E71D8] rounded-full transition-transform duration-75 origin-left"
                           style={{ transform: `scaleX(${Math.max(0.03, micLevel)})` }}
                         />
                       </div>

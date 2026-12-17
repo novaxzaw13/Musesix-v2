@@ -187,18 +187,25 @@ export function SeasonalLogoIntro({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Muse Six launch intro"
+      aria-label="MuseSIX launch intro"
       data-testid="luxury-intro-stage"
       className={`fixed inset-0 z-[80] bg-[#040408] text-white flex flex-col justify-between overflow-hidden transition-all duration-300 ${
         exiting ? 'opacity-0 scale-[1.02] blur-sm' : 'opacity-100 scale-100 blur-0'
       }`}
     >
-      {/* Ambient blurred iris & ice studio light fields */}
+      {/* Ambient wide MuseSIX starburst field & iris studio glows */}
+      <img
+        src="/assets/aistudio/musesix-mark_63120ed9.png"
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.14] mix-blend-screen scale-110 select-none"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[540px] h-[360px] rounded-full blur-[120px] opacity-40 glass-orb-float"
         style={{
-          background: 'radial-gradient(circle, rgba(110,113,216,0.58) 0%, rgba(165,180,252,0.16) 55%, transparent 80%)',
+          background: 'radial-gradient(circle, rgba(110,113,216,0.58) 0%, rgba(164,167,250,0.16) 55%, transparent 80%)',
         }}
       />
       <div
@@ -211,8 +218,8 @@ export function SeasonalLogoIntro({
 
       {/* Minimal top-right Skip action */}
       <div className="relative z-10 w-full px-6 py-5 flex items-center justify-between">
-        <span className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] uppercase text-zinc-400">
-          <MuseSixEmblem className="h-3.5 w-auto opacity-85" />
+        <span className="inline-flex items-center gap-2.5 text-[11px] font-medium tracking-[0.16em] uppercase text-zinc-300">
+          <MuseSixEmblem className="h-4 opacity-95" tone="light" />
           <span>{routine.label}</span>
         </span>
         <button

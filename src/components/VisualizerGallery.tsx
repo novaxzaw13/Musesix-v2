@@ -128,13 +128,13 @@ export function VisualizerGallery({
             aria-label="Visualizer mood theme"
             value={prefs.vibeOverride}
             onChange={(e) => onSelectVibeOverride(e.target.value as VisualizerVibe | 'auto')}
-            className="text-xs bg-white/[0.06] border border-white/10 rounded-lg px-2 py-1 text-white focus:border-[#60A5FA] focus:outline-none"
+            className="text-xs bg-white/[0.06] border border-white/10 rounded-lg px-2 py-1 text-white focus:border-[#6E71D8] focus:outline-none"
           >
-            <option value="auto" className="bg-[#0B1220] text-white">
+            <option value="auto" className="bg-[#090A14] text-white">
               Match song ({VIBE_META[detectedVibe].shortLabel})
             </option>
             {VIBE_ORDER.map((vibe) => (
-              <option key={vibe} value={vibe} className="bg-[#0B1220] text-white">
+              <option key={vibe} value={vibe} className="bg-[#090A14] text-white">
                 {VIBE_META[vibe].label}
               </option>
             ))}

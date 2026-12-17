@@ -62,7 +62,7 @@ export function MiniWidget({
           type="button"
           onClick={onTogglePlay}
           aria-label={isPlaying ? 'Pause in mini widget' : 'Play in mini widget'}
-          className="w-8 h-8 flex items-center justify-center rounded-full bg-[#1D6FFF] hover:bg-[#3B82FF] text-white"
+          className="w-8 h-8 flex items-center justify-center rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover)] text-[var(--cta-fg)] transition-colors"
         >
           {isPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current ml-0.5" />}
         </button>

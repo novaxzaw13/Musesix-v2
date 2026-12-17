@@ -602,7 +602,7 @@ export function SocialView({
                     </>
                   ) : (
                     <p className="text-xs text-[var(--text-secondary)] py-2">
-                      Press Play on any track anywhere in Muse Six to broadcast it to this room.
+                      Press Play on any track anywhere in MuseSIX to broadcast it to this room.
                     </p>
                   )}
                 </div>

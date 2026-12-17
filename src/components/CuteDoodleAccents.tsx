@@ -45,7 +45,7 @@ export function NoveltyRadarDoodle({ className = 'w-14 h-14' }: { className?: st
 }
 
 export function MoodResonanceDoodle({
-  accentColor = '#60A5FA',
+  accentColor = '#6E71D8',
   className = 'w-14 h-14',
 }: {
   accentColor?: string;
@@ -120,7 +120,7 @@ export function MoodResonanceDoodle({
   );
 }
 
-export function BentoTrackWave({ color = '#60A5FA', playing = true }: { color?: string; playing?: boolean }) {
+export function BentoTrackWave({ color = '#A4A7FA', playing = true }: { color?: string; playing?: boolean }) {
   return (
     <span className="inline-flex items-end gap-[2.5px] h-3 w-3.5 shrink-0 opacity-85" aria-hidden="true">
       <span

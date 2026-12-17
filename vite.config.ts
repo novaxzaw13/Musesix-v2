@@ -21,12 +21,12 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'Muse Six — Music, Lyrics & Lossless Listening',
-          short_name: 'Muse Six',
+          name: 'MuseSIX — Music, Lyrics & Lossless Listening',
+          short_name: 'MuseSIX',
           description:
-            'High-fidelity music streaming with vinyl turntable mode, synced lyrics, interactive gradient visualizer, and background playback.',
-          theme_color: '#06090F',
-          background_color: '#06090F',
+            'High-fidelity music streaming with 3D cassette & hologram player, synced lyrics, interactive glassmorphism visualizer, and background playback.',
+          theme_color: '#040408',
+          background_color: '#040408',
           display: 'standalone',
           start_url: '/',
           scope: '/',

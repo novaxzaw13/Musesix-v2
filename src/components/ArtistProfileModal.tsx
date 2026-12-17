@@ -92,7 +92,7 @@ export function ArtistProfileModal({
           setProfile({
             name: artistName,
             artwork: artistSeed?.artwork,
-            bio: `${artistName} is ready to stream on Muse Six with high-fidelity playback and synchronized lyrics.`,
+            bio: `${artistName} is ready to stream on MuseSIX with high-fidelity playback and synchronized lyrics.`,
             genre: artistSeed?.genre || localCatalogTracks[0]?.genre || 'Music',
             fanCount: artistSeed?.fanCount,
             topTracks: localCatalogTracks,
@@ -104,7 +104,7 @@ export function ArtistProfileModal({
         setProfile({
           name: artistName,
           artwork: artistSeed?.artwork,
-          bio: `${artistName} is ready to stream on Muse Six with synchronized lyrics and personalized mixes.`,
+          bio: `${artistName} is ready to stream on MuseSIX with synchronized lyrics and personalized mixes.`,
           genre: artistSeed?.genre || localCatalogTracks[0]?.genre || 'Music',
           fanCount: artistSeed?.fanCount,
           topTracks: localCatalogTracks,

@@ -7,78 +7,78 @@
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-zimba-50: #f4f4f5;
-  --color-zimba-200: #e4e4e7;
-  --color-zimba-300: #d4d4d8;
-  --color-zimba-400: #a1a1aa;
-  --color-zimba-500: #38bdf8;
-  --color-zimba-600: #0284c7;
-  --color-zimba-700: #0369a1;
-  --color-zimba-900: #09090b;
+  --color-zimba-50: #f5f6ff;
+  --color-zimba-200: #e0e1fc;
+  --color-zimba-300: #c7c9fc;
+  --color-zimba-400: #a4a7fa;
+  --color-zimba-500: #6e71d8;
+  --color-zimba-600: #5558c4;
+  --color-zimba-700: #4447b3;
+  --color-zimba-900: #080911;
 
-  --color-obsidian-950: #050507;
-  --color-obsidian-900: #0b0c10;
-  --color-obsidian-850: #111318;
-  --color-obsidian-800: #181a20;
+  --color-obsidian-950: #040408;
+  --color-obsidian-900: #090a12;
+  --color-obsidian-850: #0f101d;
+  --color-obsidian-800: #161829;
 }
 
 :root {
-  --bg-canvas: #fafafa;
+  --bg-canvas: #f7f7fc;
   --bg-surface: rgba(255, 255, 255, 0.92);
   --bg-surface-solid: #ffffff;
-  --bg-surface-hover: rgba(24, 24, 27, 0.05);
-  --border-hairline: rgba(9, 9, 11, 0.09);
-  --border-subtle: rgba(9, 9, 11, 0.055);
-  --text-primary: #09090b;
-  --text-secondary: #52525b;
-  --text-muted: #71717a;
-  --accent: #09090b;
-  --accent-hover: #27272a;
-  --accent-text: #09090b;
-  --accent-soft: rgba(9, 9, 11, 0.07);
-  --cta-bg: #09090b;
-  --cta-hover: #27272a;
+  --bg-surface-hover: rgba(110, 113, 216, 0.08);
+  --border-hairline: rgba(18, 19, 36, 0.1);
+  --border-subtle: rgba(18, 19, 36, 0.06);
+  --text-primary: #0b0c16;
+  --text-secondary: #4c4f66;
+  --text-muted: #6c6f88;
+  --accent: #6e71d8;
+  --accent-hover: #5558c4;
+  --accent-text: #4447b3;
+  --accent-soft: rgba(110, 113, 216, 0.13);
+  --cta-bg: #5558c4;
+  --cta-hover: #6e71d8;
   --cta-fg: #ffffff;
-  --range-track: rgba(9, 9, 11, 0.14);
+  --range-track: rgba(18, 19, 36, 0.14);
 }
 
 html.dark {
-  --bg-canvas: #050507;
-  --bg-surface: rgba(16, 17, 22, 0.84);
-  --bg-surface-solid: #101116;
-  --bg-surface-hover: rgba(255, 255, 255, 0.065);
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --text-primary: #f8fafc;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --accent-text: #e4e4e7;
-  --accent-soft: rgba(255, 255, 255, 0.09);
-  --cta-bg: #ffffff;
-  --cta-hover: #e4e4e7;
-  --cta-fg: #09090b;
-  --range-track: rgba(255, 255, 255, 0.16);
+  --bg-canvas: #040408;
+  --bg-surface: rgba(13, 14, 24, 0.84);
+  --bg-surface-solid: #0c0d16;
+  --bg-surface-hover: rgba(110, 113, 216, 0.12);
+  --border-hairline: rgba(164, 167, 250, 0.13);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --text-primary: #f5f6ff;
+  --text-secondary: #b0b3cc;
+  --text-muted: #8488a6;
+  --accent: #6e71d8;
+  --accent-hover: #8285e6;
+  --accent-text: #a4a7fa;
+  --accent-soft: rgba(110, 113, 216, 0.18);
+  --cta-bg: #5558c4;
+  --cta-hover: #6e71d8;
+  --cta-fg: #ffffff;
+  --range-track: rgba(255, 255, 255, 0.18);
 }
 
 html.high-contrast {
   --bg-canvas: #000000;
-  --bg-surface: rgba(10, 10, 12, 0.96);
-  --bg-surface-solid: #0a0a0c;
-  --bg-surface-hover: rgba(255, 255, 255, 0.12);
-  --border-hairline: rgba(255, 255, 255, 0.28);
+  --bg-surface: rgba(8, 8, 14, 0.96);
+  --bg-surface-solid: #08080e;
+  --bg-surface-hover: rgba(110, 113, 216, 0.22);
+  --border-hairline: rgba(199, 201, 252, 0.34);
   --border-subtle: rgba(255, 255, 255, 0.16);
   --text-primary: #ffffff;
-  --text-secondary: #e4e4e7;
-  --text-muted: #a1a1aa;
-  --accent: #7dd3fc;
-  --accent-hover: #bae6fd;
-  --accent-text: #ffffff;
-  --accent-soft: rgba(255, 255, 255, 0.16);
-  --cta-bg: #ffffff;
-  --cta-hover: #e4e4e7;
-  --cta-fg: #000000;
+  --text-secondary: #e8eaf6;
+  --text-muted: #b0b3cc;
+  --accent: #8285e6;
+  --accent-hover: #a4a7fa;
+  --accent-text: #c7c9fc;
+  --accent-soft: rgba(110, 113, 216, 0.28);
+  --cta-bg: #6e71d8;
+  --cta-hover: #8285e6;
+  --cta-fg: #ffffff;
   --range-track: rgba(255, 255, 255, 0.24);
 }
 
@@ -128,13 +128,15 @@ body,
 }
 
 .zimba-ambient {
-  background-image: radial-gradient(ellipse 80% 42% at 50% 0%, rgba(0, 0, 0, 0.02), transparent 70%);
+  background-image:
+    radial-gradient(ellipse 75% 42% at 24% -4%, rgba(110, 113, 216, 0.07), transparent 68%),
+    radial-gradient(ellipse 52% 36% at 86% 6%, rgba(85, 88, 196, 0.045), transparent 64%);
 }
 
 html.dark .zimba-ambient {
   background-image:
-    radial-gradient(ellipse 75% 42% at 24% -6%, rgba(255, 255, 255, 0.035), transparent 68%),
-    radial-gradient(ellipse 52% 36% at 86% 4%, rgba(56, 189, 248, 0.035), transparent 64%);
+    radial-gradient(ellipse 75% 44% at 22% -6%, rgba(110, 113, 216, 0.11), transparent 68%),
+    radial-gradient(ellipse 52% 38% at 86% 4%, rgba(164, 167, 250, 0.05), transparent 64%);
 }
 
 html.high-contrast .zimba-ambient {
@@ -156,6 +158,9 @@ html.sweetheart {
   --accent-hover: #f43f5e;
   --accent-text: #be123c;
   --accent-soft: rgba(225, 29, 72, 0.14);
+  --cta-bg: #be123c;
+  --cta-hover: #e11d48;
+  --cta-fg: #ffffff;
   --range-track: rgba(157, 23, 77, 0.2);
 }
 
@@ -173,6 +178,9 @@ html.dark.sweetheart {
   --accent-hover: #fb7185;
   --accent-text: #fda4af;
   --accent-soft: rgba(244, 63, 94, 0.2);
+  --cta-bg: #e11d48;
+  --cta-hover: #f43f5e;
+  --cta-fg: #ffffff;
   --range-track: rgba(253, 164, 175, 0.22);
 }
 
@@ -191,7 +199,7 @@ html.dark.sweetheart .zimba-ambient {
 /* Subtle custom scrollbars */
 .zimba-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+  scrollbar-color: rgba(110, 113, 216, 0.34) transparent;
 }
 .zimba-scroll::-webkit-scrollbar {
   width: 6px;
@@ -201,11 +209,11 @@ html.dark.sweetheart .zimba-ambient {
   background: transparent;
 }
 .zimba-scroll::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
+  background: rgba(110, 113, 216, 0.28);
   border-radius: 9999px;
 }
 .zimba-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(96, 165, 250, 0.45);
+  background: rgba(110, 113, 216, 0.56);
 }
 
 .no-scrollbar::-webkit-scrollbar {

@@ -384,9 +384,9 @@ export interface BentoTile {
 }
 
 const COLOR_THEORY_PAIRS: Array<[string, string]> = [
-  ['#1D6FFF', '#0EA5E9'], // Cobalt & Cyan clarity
+  ['#6E71D8', '#A4A7FA'], // MuseSIX Iris & Frost clarity
   ['#E11D48', '#F59E0B'], // Crimson & Amber energy spark
-  ['#7C3AED', '#2563EB'], // Violet & Electric Indigo depth
+  ['#5558C4', '#8285E6'], // Deep Iris & Violet depth
   ['#059669', '#14B8A6'], // Emerald & Teal focus
   ['#EA580C', '#DB2777'], // Warm Sunset & Rose magnetism
 ];

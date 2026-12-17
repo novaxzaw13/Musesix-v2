@@ -198,7 +198,7 @@ export function OnboardingView({
             Choose artists to shape your daily sound.
           </h1>
           <p className="mt-3 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            Pick from featured artists or search anyone worldwide so Muse Six tunes your daily mixes and recommendations.
+            Pick from featured artists or search anyone worldwide so MuseSIX tunes your daily mixes and recommendations.
           </p>
 
           <div className="mt-6 relative max-w-md">

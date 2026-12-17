@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { safeUrl } from '../utils/audioMath';
+import { MUSESIX_DEFAULT_ARTWORK_PALETTES } from '../utils/brandTheme';
 
 interface ArtworkProps {
   src?: string;
@@ -12,13 +13,7 @@ interface ArtworkProps {
   rounded?: string;
 }
 
-const DEFAULT_PALETTES: Array<[string, string, string]> = [
-  ['#091428', '#1D6FFF', '#93C5FD'],
-  ['#0B1B34', '#2563EB', '#BFDBFE'],
-  ['#071122', '#3B82F6', '#7DD3FC'],
-  ['#0D1F3C', '#1558D6', '#DBEAFE'],
-  ['#08101E', '#60A5FA', '#E2E8F0'],
-];
+const DEFAULT_PALETTES = MUSESIX_DEFAULT_ARTWORK_PALETTES;
 
 const MOTIFS: Array<'rings' | 'prism' | 'bars' | 'arc' | 'grid' | 'wave'> = [
   'rings',

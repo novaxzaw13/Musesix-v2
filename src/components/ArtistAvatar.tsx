@@ -26,11 +26,11 @@ export function ArtistAvatar({
     <div
       className={`relative ${sizeClass} rounded-full overflow-hidden shrink-0 transition-transform duration-200 group-hover:scale-[1.04] ${
         selected
-          ? 'ring-2 ring-[#3B82FF] ring-offset-2 ring-offset-[var(--bg-canvas)]'
+          ? 'ring-2 ring-[#6E71D8] ring-offset-2 ring-offset-[var(--bg-canvas)]'
           : 'ring-1 ring-[var(--border-hairline)] group-hover:ring-[var(--accent-text)]'
       }`}
       style={{
-        background: `radial-gradient(circle at 30% 22%, ${artist.palette[1]}33 0%, #0D1628 52%, #070C16 100%)`,
+        background: `radial-gradient(circle at 30% 22%, ${artist.palette[1]}33 0%, #090A14 52%, #040408 100%)`,
       }}
     >
       {/* Subtle obsidian concentric medallion while photo loads or if offline */}
@@ -73,8 +73,8 @@ export function ArtistAvatar({
       )}
 
       {selected && (
-        <div className="absolute inset-0 bg-[#1D6FFF]/40 flex items-center justify-center">
-          <span className="w-8 h-8 rounded-full bg-[#1D6FFF] text-white flex items-center justify-center">
+        <div className="absolute inset-0 bg-[#6E71D8]/40 flex items-center justify-center">
+          <span className="w-8 h-8 rounded-full bg-[#5558C4] text-white flex items-center justify-center shadow-lg">
             <Check className="w-4 h-4 stroke-[2.5]" />
           </span>
         </div>

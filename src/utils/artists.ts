@@ -1,13 +1,7 @@
 import type { ArtistSeed, Track } from '../types';
+import { MUSESIX_ARTIST_PALETTE_CYCLE } from './brandTheme';
 
-const PALETTE_CYCLE: Array<[string, string]> = [
-  ['#0D2149', '#1D6FFF'],
-  ['#101C36', '#3B82F6'],
-  ['#0C1D2E', '#2563EB'],
-  ['#0B2545', '#60A5FA'],
-  ['#0E1E3A', '#38BDF8'],
-  ['#0F1F3D', '#93C5FD'],
-];
+const PALETTE_CYCLE = MUSESIX_ARTIST_PALETTE_CYCLE;
 
 /**
  * Deterministic 2-character initials for circular artist medallions.
@@ -32,7 +26,7 @@ export function getArtistInitials(name: string): string {
 }
 
 /**
- * Picks a deterministic Zimba Blue palette pair from an artist name.
+ * Picks a deterministic MuseSIX obsidian-iris palette pair from an artist name.
  */
 export function getArtistPalette(name: string): [string, string] {
   let hash = 0;
@@ -43,7 +37,7 @@ export function getArtistPalette(name: string): [string, string] {
 }
 
 /**
- * Normalizes upstream genre labels (iTunes/Deezer) into concise Muse Six genre names.
+ * Normalizes upstream genre labels (iTunes/Deezer) into concise MuseSIX genre names.
  */
 export function normalizeArtistGenre(raw?: string): string {
   const s = (raw || '').trim();
